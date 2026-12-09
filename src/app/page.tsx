@@ -1,9 +1,9 @@
-import Navbar from "@/components/navbar/navbar";
+﻿import HeroBanner from "@/components/hero-banner/hero-banner";
 
 export default function Home() {
   return (
-    <div className="">
-      <Navbar />
-    </div>
+    <main>
+      <HeroBanner />
+    </main>
   );
 }

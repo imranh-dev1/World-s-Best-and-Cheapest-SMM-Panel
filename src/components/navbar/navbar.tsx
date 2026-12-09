@@ -1,3 +1,5 @@
+import { KeyIcon, Lock, MenuIcon, SearchIcon } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -6,9 +8,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { SearchIcon, MenuIcon } from "lucide-react";
-import Link from "next/link";
 import Logo from "../logo/logo";
+import ThemeToggle from "./theme-toggle";
 
 const navigationData = [
   {
@@ -16,7 +17,11 @@ const navigationData = [
     href: "#",
   },
   {
-    title: "Products",
+    title: "Service",
+    href: "#",
+  },
+  {
+    title: "API",
     href: "#",
   },
   {
@@ -27,39 +32,52 @@ const navigationData = [
     title: "Contact Us",
     href: "#",
   },
+  {
+    title: "Blog",
+    href: "#",
+  },
 ];
 
 const Navbar = () => {
   return (
-    <header className="bg-background sticky top-0 z-50">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 py-7 sm:px-6">
-        <Link href="#">
+    <header className="absolute inset-x-0 top-0 z-50 border-b border-white/10 bg-black/10 backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-6 sm:px-6 lg:px-0">
+        <Link href="#" className="shrink-0 text-white">
           <Logo />
         </Link>
-        <div className="text-muted-foreground flex flex-1 items-center gap-8 font-medium md:justify-center lg:gap-16">
-          <Link href="#" className="hover:text-primary max-md:hidden">
-            Home
-          </Link>
-          <Link href="#" className="hover:text-primary max-md:hidden">
-            Products
-          </Link>
-          <Link href="#" className="hover:text-primary max-md:hidden">
-            About Us
-          </Link>
-          <Link href="#" className="hover:text-primary max-md:hidden">
-            Contact Us
-          </Link>
-        </div>
+        <nav className="hidden flex-1 items-center justify-center gap-8 font-medium text-white/80 md:flex lg:gap-12">
+          {navigationData.map((item) => (
+            <Link
+              key={item.title}
+              href={item.href}
+              className="transition-colors hover:text-white font-geist text-sm text-white/80"
+            >
+              {item.title}
+            </Link>
+          ))}
+        </nav>
 
-        <div className="flex items-center gap-6">
-          <Button variant="ghost" size="icon">
-            <SearchIcon />
-            <span className="sr-only">Search</span>
-          </Button>
+        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3">
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-white hover:bg-white/10 hover:text-white"
+            >
+              <Lock className="size-3.5" /> Sign Up
+            </Button>
+            <ThemeToggle />
+          </div>
           <DropdownMenu>
             <DropdownMenuTrigger
               className="md:hidden"
-              render={<Button variant="outline" size="icon" />}
+              render={
+                <Button
+                  variant="outline"
+                  size="icon"
+                  className="border-white/20 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+                />
+              }
             >
               <MenuIcon />
               <span className="sr-only">Menu</span>
@@ -67,8 +85,11 @@ const Navbar = () => {
             <DropdownMenuContent className="w-56" align="end">
               <DropdownMenuGroup>
                 {navigationData.map((item) => (
-                  <DropdownMenuItem key={item.href}>
-                    <Link href={item.href}>{item.title}</Link>
+                  <DropdownMenuItem
+                    key={item.title}
+                    render={<Link href={item.href} />}
+                  >
+                    {item.title}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuGroup>
