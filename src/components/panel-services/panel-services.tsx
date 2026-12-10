@@ -63,26 +63,22 @@ function PlatformTab({
   onSelect: () => void;
 }) {
   return (
-    <button
+    <Button
       type="button"
       onClick={onSelect}
       aria-pressed={active}
-      className={cn(
-        "flex h-14 items-center justify-center gap-2.5 rounded-xl px-4 font-geist text-sm font-medium transition-all",
-        active
-          ? orangeGlow
-          : "border border-[#FE6511]/30 bg-[#0D0D0D] text-white hover:border-[#FE6511]/60",
-      )}
+      variant={active ? "default" : "secondary"}
+      className="h-14 w-full gap-2 rounded-xl px-6 text-md font-semibold text-white active:scale-[0.98] sm:w-auto"
     >
       <Image
-        src={`/images/platforms/${platform.id}.png`}
+        src={`/images/services/platforms/${platform.id}.png`}
         alt=""
         width={20}
         height={20}
         className="size-5 object-contain"
       />
       {platform.label}
-    </button>
+    </Button>
   );
 }
 
@@ -91,11 +87,10 @@ export default function SmmServicesSection() {
   const active = allPlatforms.find((p) => p.id === activeId) ?? allPlatforms[0];
 
   return (
-    <section className="relative isolate w-full overflow-hidden bg-black py-20">
-      {/* Texture: BG.png (20% opacity) over near-black */}
+    <section className="relative isolate w-full overflow-hidden py-20 bg-black">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[url('/images/bg.png')] bg-cover bg-center bg-no-repeat"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[url('/images/bg.png')] bg-cover bg-center bg-no-repeat opacity-70"
       />
       {/* Top & bottom orange hairlines */}
       <div
@@ -126,7 +121,7 @@ export default function SmmServicesSection() {
             Brand Success
           </h2>
 
-          <p className="mt-5 max-w-[700px] font-geist text-base leading-6 text-white/80">
+          <p className="mt-5 max-w-3xl font-geist text-base leading-6 text-white/80">
             Our social media marketing panel services cover every major platform
             at prices starting at $0.01. Resellers, creators, and businesses use
             our panel to grow their follower base, increase engagement, and
@@ -159,7 +154,7 @@ export default function SmmServicesSection() {
         </div>
 
         {/* Detail card */}
-        <div className="mt-[70px] grid items-center gap-8 rounded-2xl border border-[#FE6511]/40 bg-[#0C0C0C]/80 p-6 lg:min-h-[497px] lg:grid-cols-2 lg:gap-0 lg:p-0">
+        <div className="mt-[70px] grid items-center gap-8 rounded-2xl border border-[#FE6511]/40 p-6 bg-transparent lg:min-h-[497px] lg:grid-cols-2 lg:gap-0 lg:p-0 border border-transparent font-geist text-white [background:linear-gradient(rgba(22,22,22,0.85),rgba(22,22,22,0.85))_padding-box,url('/images/button-secondary-bg.png')_center/auto_padding-box,linear-gradient(#161616,#161616)_padding-box,linear-gradient(152.14deg,rgba(253,245,166,0.7)_9.96%,rgba(255,138,61,0.7)_100%)_border-box] [background-origin:border-box] [background-clip:padding-box,padding-box,padding-box,border-box] blackdrop-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB]">
           <div className="relative mx-auto h-[320px] w-full max-w-[560px] lg:h-[430px]">
             <Image
               src={`/images/services/${active.id}.png`}
@@ -171,10 +166,10 @@ export default function SmmServicesSection() {
           </div>
 
           <div className="lg:pr-16">
-            <h3 className="font-geist text-[22px] font-semibold leading-8 text-primary">
+            <h3 className="font-geist text-[24px] font-semibold leading-8 text-primary">
               Best SMM Panel for {active.label}
             </h3>
-            <p className="mt-4 max-w-[540px] font-geist text-base leading-6 text-white/90">
+            <p className="mt-4 max-w-[600px] font-geist text-base leading-6 text-white/80">
               {getDescription(active)}
             </p>
             <Button
