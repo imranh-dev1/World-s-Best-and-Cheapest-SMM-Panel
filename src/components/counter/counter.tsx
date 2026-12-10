@@ -71,14 +71,11 @@ export default function StatsSection() {
               <div
                 className={`flex h-full w-full flex-col items-center justify-center rounded-2xl border border-[#3B2A20] ${glowClass[glow]}`}
               >
-                <Icon
-                  className="size-[50px] text-[#FF7A2B]"
-                  strokeWidth={1.25}
-                />
-                <p className="mt-6 text-sm font-medium leading-5 text-white">
+                <Icon className="size-[50px] text-primary" strokeWidth={1.25} />
+                <p className="mt-6 text-sm font-medium leading-5 text-white font-geist">
                   {label}
                 </p>
-                <p className="mt-1 text-[30px] font-medium leading-9 text-[#FF7A2B]">
+                <p className="mt-1 text-[30px] font-medium leading-9 text-primary font-geist">
                   {value}
                 </p>
               </div>
@@ -89,7 +86,7 @@ export default function StatsSection() {
         <div className="mt-[58px] flex justify-center">
           <Button
             size="lg"
-            className="h-14 min-w-[280px] gap-2 rounded-xl border border-[#FF9A5B]/50 bg-gradient-to-b from-[#FF7A2B] to-[#E8620F] px-6 font-semibold text-white shadow-[0_0_30px_rgba(255,122,43,0.45)] hover:from-[#FF8A44] hover:to-[#F06A14]"
+            className="h-14 w-full mt-6 min-w-[206px] gap-2 rounded-xl border border-[#FE6511]/50 bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-6  font-semibold text-white shadow-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto"
           >
             Starting Prices
             <ArrowUpRight className="size-4" />
