@@ -29,12 +29,12 @@ export default function Home() {
               </span>
 
               <h1
-  className={`${heading.className} mt-2 -skew-x-4 text-4xl font-bold leading-[1.15] tracking-tight font-heading sm:text-5xl lg:text-[48px]`}
->
-  World&apos;s Best and
-  <span className="block text-primary">Cheapest SMM Panel</span>
-  Services Provider
-</h1>
+                className={`${heading.className} mt-2 -skew-x-4 text-4xl font-bold leading-[1.15] tracking-tight font-heading sm:text-5xl lg:text-[48px]`}
+              >
+                World&apos;s Best and
+                <span className="block text-primary">Cheapest SMM Panel</span>
+                Services Provider
+              </h1>
 
               <p className="mt-4 max-w-lg text-sm leading-6 text-white/85">
                 4,562+ services across 12 platforms. 2.4M+ orders delivered.
