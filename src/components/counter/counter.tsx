@@ -49,25 +49,23 @@ const glowClass = {
 
 export default function StatsSection() {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-black pt-40 ">
+    <section className="relative isolate w-full overflow-hidden bg-black py-20">
       {/* Left blur (Star_3) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-0 -z-10 h-[770px] w-[576px] bg-[url('/images/star-3.png')] bg-[length:100%_100%] bg-no-repeat max-lg:w-[240px]"
+        className="pointer-events-none absolute left-0 -top-24 -z-10 h-[770px] w-[576px] bg-[url('/images/star-3.png')] bg-[length:100%_100%] bg-no-repeat max-lg:w-[240px]"
       />
       {/* Right blur (Star_2_2x) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 top-0 -z-10 h-[780px] w-[583px] bg-[url('/images/star-2-2x.png')] bg-[length:100%_100%] bg-no-repeat max-lg:w-[240px]"
+        className="pointer-events-none absolute right-0 -top-24 -z-10 h-[770px] w-[576px] bg-[url('/images/star-2-2x.png')] bg-[length:100%_100%] bg-no-repeat max-lg:w-[240px]"
       />
 
       <div className="mx-auto max-w-7xl px-6 xl:px-0">
-        <div className="mx-auto flex max-w-[1408px] flex-wrap justify-center gap-6">
+        <div className="max-w-[1408px] mx-auto flex flex-wrap justify-center gap-6">
           {stats.map(({ icon: Icon, label, value, glow }) => (
-            <div
-              key={label}
-              className={`flex h-[194px] w-full flex-col items-center justify-center rounded-2xl border-[3px] border-[#3B2A20] sm:w-[calc(50%-12px)] lg:w-[calc((100%-72px)/4)] ${glowClass[glow]}`}
-            >
+            <div key={label} className="border border-primary/20">
+              <div className={`flex h-[194px] w-full flex-col items-center justify-center rounded-2xl border border-[#3B2A20] sm:w-[calc(50%-12px)] lg:w-[calc((100%-72px)/4)] ${glowClass[glow]}`}>
               <Icon className="size-[50px] text-[#FF7A2B]" strokeWidth={1.25} />
               <p className="mt-6 text-sm font-medium leading-5 text-white">
                 {label}
@@ -75,6 +73,7 @@ export default function StatsSection() {
               <p className="mt-1 text-[30px] font-medium leading-9 text-[#FF7A2B]">
                 {value}
               </p>
+            </div>
             </div>
           ))}
         </div>
