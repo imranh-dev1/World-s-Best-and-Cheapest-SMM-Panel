@@ -65,15 +65,20 @@ export default function StatsSection() {
         <div className="max-w-[1408px] mx-auto flex flex-wrap justify-center gap-6">
           {stats.map(({ icon: Icon, label, value, glow }) => (
             <div key={label} className="border border-primary/20">
-              <div className={`flex h-[194px] w-full flex-col items-center justify-center rounded-2xl border border-[#3B2A20] sm:w-[calc(50%-12px)] lg:w-[calc((100%-72px)/4)] ${glowClass[glow]}`}>
-              <Icon className="size-[50px] text-[#FF7A2B]" strokeWidth={1.25} />
-              <p className="mt-6 text-sm font-medium leading-5 text-white">
-                {label}
-              </p>
-              <p className="mt-1 text-[30px] font-medium leading-9 text-[#FF7A2B]">
-                {value}
-              </p>
-            </div>
+              <div
+                className={`flex h-[194px] w-full flex-col items-center justify-center rounded-2xl border border-[#3B2A20] sm:w-[calc(50%-12px)] lg:w-[calc((100%-72px)/4)] ${glowClass[glow]}`}
+              >
+                <Icon
+                  className="size-[50px] text-[#FF7A2B]"
+                  strokeWidth={1.25}
+                />
+                <p className="mt-6 text-sm font-medium leading-5 text-white">
+                  {label}
+                </p>
+                <p className="mt-1 text-[30px] font-medium leading-9 text-[#FF7A2B]">
+                  {value}
+                </p>
+              </div>
             </div>
           ))}
         </div>
