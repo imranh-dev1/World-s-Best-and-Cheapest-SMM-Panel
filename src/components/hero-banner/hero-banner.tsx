@@ -36,11 +36,11 @@ export default function Home() {
                 Services Provider
               </h1>
 
-              <p className="mt-4 max-w-lg text-sm leading-6 text-white/85">
+              <p className="mt-4 max-w-lg text-md leading-6 text-white/85 font-geist">
                 4,562+ services across 12 platforms. 2.4M+ orders delivered.
                 Starting at $0.01/1K. Orders begin in 1 minute.
               </p>
-              <p className="mt-2 text-sm text-white/90">
+              <p className="mt-2 text-md text-white/90 font-geist">
                 Special Offer: Deposit $100 and get a 5% Bonus instantly.
               </p>
 
