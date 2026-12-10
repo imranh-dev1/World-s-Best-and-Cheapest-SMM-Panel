@@ -47,7 +47,7 @@ export default function Home() {
               <div className="mt-12 flex flex-col gap-4 sm:flex-row">
                 <Button
                   size="lg"
-                  className="h-14 w-full min-w-[206px] gap-2 rounded-xl border border-[#FE6511]/50 bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-6 text-sm font-semibold text-white shadow-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto"
+                  className="h-14 w-full min-w-[206px] gap-2 rounded-xl border border-[#FE6511]/50 bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-6  font-semibold text-white shadow-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto"
                 >
                   <Lock className="size-4" />
                   Sign In
@@ -56,7 +56,7 @@ export default function Home() {
                 <Button
                   size="lg"
                   variant="secondary"
-                  className="h-14 w-full min-w-[206px] gap-2 rounded-xl px-6 text-sm font-semibold text-white active:scale-[0.98] sm:w-auto"
+                  className="h-14 w-full min-w-[206px] gap-2 rounded-xl px-6 text-md font-semibold text-white active:scale-[0.98] sm:w-auto"
                 >
                   Create An Account
                 </Button>

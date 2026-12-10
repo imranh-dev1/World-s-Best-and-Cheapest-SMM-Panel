@@ -10,13 +10,13 @@ const buttonVariants = cva(
         // Layers (upor theke niche): semi-transparent gradient -> noise image -> solid gradient
         // Prothom layer er alpha (0.8) barale noise kombe, komale noise bartbe
         default:
-          "bg-clip-padding border border-[#FE6511]/50 bg-[linear-gradient(to_bottom,rgba(255,138,61,0.8),rgba(254,101,17,0.8)),url('/images/button-primary-bg.png'),linear-gradient(to_bottom,#FF8A3D,#FE6511)] bg-cover bg-center text-white shadow-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] hover:brightness-105",
+          "bg-clip-padding border font-geist text-md border-[#FE6511]/50 bg-[linear-gradient(to_bottom,rgba(255,138,61,0.8),rgba(254,101,17,0.8)),url('/images/button-primary-bg.png'),linear-gradient(to_bottom,#FF8A3D,#FE6511)] bg-cover bg-center text-white shadow-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] hover:brightness-105",
 
         outline:
-          "bg-clip-padding border-border bg-background shadow-xs hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
+          "bg-clip-padding border-border font-geist text-md bg-background shadow-xs hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
 
         secondary:
-          "border border-transparent text-white [background:linear-gradient(rgba(22,22,22,0.85),rgba(22,22,22,0.85))_padding-box,url('/images/button-secondary-bg.png')_center/auto_padding-box,linear-gradient(#161616,#161616)_padding-box,linear-gradient(152.14deg,rgba(253,245,166,0.7)_9.96%,rgba(255,138,61,0.7)_100%)_border-box] [background-origin:border-box] [background-clip:padding-box,padding-box,padding-box,border-box] hover:brightness-125",
+          "border border-transparent font-geist text-white [background:linear-gradient(rgba(22,22,22,0.85),rgba(22,22,22,0.85))_padding-box,url('/images/button-secondary-bg.png')_center/auto_padding-box,linear-gradient(#161616,#161616)_padding-box,linear-gradient(152.14deg,rgba(253,245,166,0.7)_9.96%,rgba(255,138,61,0.7)_100%)_border-box] [background-origin:border-box] [background-clip:padding-box,padding-box,padding-box,border-box] hover:brightness-125",
         ghost:
           "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
         destructive:
