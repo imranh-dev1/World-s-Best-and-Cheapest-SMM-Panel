@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Create Next App",
+  title: "Inforisen",
   description: "World's Best and Cheapest SMM Panel Services Provider",
 };
 
