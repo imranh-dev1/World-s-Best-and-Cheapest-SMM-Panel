@@ -1,17 +1,9 @@
-import {
-  ArrowUpRight,
-  ClipboardList,
-  Cog,
-  PackageCheck,
-  Ticket,
-  Users,
-  UsersRound,
-  type LucideIcon,
-} from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type Stat = {
-  icon: LucideIcon;
+  icon: string;
   label: string;
   value: string;
   glow: "right" | "left";
@@ -19,26 +11,41 @@ type Stat = {
 
 const stats: Stat[] = [
   {
-    icon: UsersRound,
+    icon: "/images/icons/active-users.png",
     label: "Total Active Users",
     value: "13,485",
     glow: "right",
   },
-  { icon: Cog, label: "Total Services", value: "4,298", glow: "left" },
-  { icon: Users, label: "Total Users", value: "13,590", glow: "right" },
   {
-    icon: ClipboardList,
+    icon: "/images/icons/services.png",
+    label: "Total Services",
+    value: "4,298",
+    glow: "left",
+  },
+  {
+    icon: "/images/icons/users.png",
+    label: "Total Users",
+    value: "13,590",
+    glow: "right",
+  },
+  {
+    icon: "/images/icons/orders.png",
     label: "Total Orders",
     value: "13,90,199",
     glow: "left",
   },
   {
-    icon: PackageCheck,
+    icon: "/images/icons/completed-orders.png",
     label: "Total Completed Orders",
     value: "11,09,869",
     glow: "right",
   },
-  { icon: Ticket, label: "Total Ticket", value: "10,561", glow: "left" },
+  {
+    icon: "/images/icons/ticket.png",
+    label: "Total Ticket",
+    value: "10,561",
+    glow: "left",
+  },
 ];
 
 const glowClass = {
@@ -63,7 +70,7 @@ export default function StatsSection() {
 
       <div className="mx-auto max-w-[1408px] px-6 xl:px-0">
         <div className="flex flex-wrap justify-center gap-6">
-          {stats.map(({ icon: Icon, label, value, glow }) => (
+          {stats.map(({ icon, label, value, glow }) => (
             <div
               key={label}
               className="h-[194px] w-full rounded-[20px] border-2 border-[#3B2A20]/70 p-0.5 sm:w-[calc(50%-12px)] lg:w-[calc((100%-72px)/4)]"
@@ -71,11 +78,17 @@ export default function StatsSection() {
               <div
                 className={`flex h-full w-full flex-col items-center justify-center rounded-2xl border border-[#3B2A20] ${glowClass[glow]}`}
               >
-                <Icon className="size-[50px] text-primary" strokeWidth={1.25} />
-                <p className="mt-6 text-sm font-medium leading-5 text-white font-geist">
+                <Image
+                  src={icon}
+                  alt={label}
+                  width={50}
+                  height={50}
+                  className="size-[50px] object-contain"
+                />
+                <p className="mt-6 font-geist text-sm font-medium leading-5 text-white">
                   {label}
                 </p>
-                <p className="mt-1 text-[30px] font-medium leading-9 text-primary font-geist">
+                <p className="mt-1 font-geist text-[30px] font-medium leading-9 text-primary">
                   {value}
                 </p>
               </div>
@@ -86,7 +99,7 @@ export default function StatsSection() {
         <div className="mt-[58px] flex justify-center">
           <Button
             size="lg"
-            className="h-14 w-full mt-6 min-w-[206px] gap-2 rounded-xl border border-[#FE6511]/50 bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-6  font-semibold text-white shadow-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto"
+            className="mt-6 h-14 w-full min-w-[206px] gap-2 rounded-xl border border-[#FE6511]/50 bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-6 font-semibold text-white shadow-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto"
           >
             Starting Prices
             <ArrowUpRight className="size-4" />
