@@ -53,20 +53,23 @@ export default function StatsSection() {
       {/* Left blur (Star_3) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 -top-24 -z-10 h-[770px] w-[576px] bg-[url('/images/star-3.png')] bg-[length:100%_100%] bg-no-repeat max-lg:w-[240px]"
+        className="pointer-events-none absolute -top-24 left-0 -z-10 h-[770px] w-[576px] bg-[url('/images/star-3.png')] bg-[length:100%_100%] bg-no-repeat max-lg:w-[240px]"
       />
       {/* Right blur (Star_2_2x) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-0 -top-24 -z-10 h-[770px] w-[576px] bg-[url('/images/star-2-2x.png')] bg-[length:100%_100%] bg-no-repeat max-lg:w-[240px]"
+        className="pointer-events-none absolute -top-24 right-0 -z-10 h-[770px] w-[576px] bg-[url('/images/star-2-2x.png')] bg-[length:100%_100%] bg-no-repeat max-lg:w-[240px]"
       />
 
-      <div className="mx-auto max-w-7xl px-6 xl:px-0">
-        <div className="max-w-[1408px] mx-auto flex flex-wrap justify-center gap-6">
-          {stats.map(({ icon: Icon, label, value, glow }) => (
-            <div key={label} className="border border-primary/20">
+      <div className="mx-auto max-w-[1408px] px-6 xl:px-0">
+        <div className="flex flex-wrap justify-center gap-6">
+          {stats.map(({ icon: Icon, label, value, glow }) => ( 
+            <div
+              key={label}
+              className="h-[194px] w-full rounded-[20px] border-2 border-[#3B2A20]/70 p-0.5 sm:w-[calc(50%-12px)] lg:w-[calc((100%-72px)/4)]"
+            >
               <div
-                className={`flex h-[194px] w-full flex-col items-center justify-center rounded-2xl border border-[#3B2A20] sm:w-[calc(50%-12px)] lg:w-[calc((100%-72px)/4)] ${glowClass[glow]}`}
+                className={`flex h-full w-full flex-col items-center justify-center rounded-2xl border border-[#3B2A20] ${glowClass[glow]}`}
               >
                 <Icon
                   className="size-[50px] text-[#FF7A2B]"
@@ -86,7 +89,7 @@ export default function StatsSection() {
         <div className="mt-[58px] flex justify-center">
           <Button
             size="lg"
-            className="h-14 min-w-[280px] gap-2 px-6 font-semibold"
+            className="h-14 min-w-[280px] gap-2 rounded-xl border border-[#FF9A5B]/50 bg-gradient-to-b from-[#FF7A2B] to-[#E8620F] px-6 font-semibold text-white shadow-[0_0_30px_rgba(255,122,43,0.45)] hover:from-[#FF8A44] hover:to-[#F06A14]"
           >
             Starting Prices
             <ArrowUpRight className="size-4" />
