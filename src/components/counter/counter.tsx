@@ -63,7 +63,7 @@ export default function StatsSection() {
 
       <div className="mx-auto max-w-[1408px] px-6 xl:px-0">
         <div className="flex flex-wrap justify-center gap-6">
-          {stats.map(({ icon: Icon, label, value, glow }) => ( 
+          {stats.map(({ icon: Icon, label, value, glow }) => (
             <div
               key={label}
               className="h-[194px] w-full rounded-[20px] border-2 border-[#3B2A20]/70 p-0.5 sm:w-[calc(50%-12px)] lg:w-[calc((100%-72px)/4)]"
