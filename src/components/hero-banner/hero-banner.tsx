@@ -20,12 +20,12 @@ export default function Home() {
       >
         <Navbar />
 
-        <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-4 pb-16 pt-32 sm:px-6 lg:px-8 lg:pb-24 lg:pt-36">
+        <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center px-4 pb-16 pt-32 sm:px-6 lg:px-0 lg:pb-24 lg:pt-36">
           <div className="grid w-full items-center gap-12 lg:grid-cols-2 lg:gap-8">
             {/* Left content */}
             <div className="max-w-2xl text-white">
-              <span className="inline-block rounded-md border border-[#8F542E] bg-[#231F20] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-orange-400">
-                World&apos;s #1 SMM Panel
+              <span className="inline-block font-geist rounded-md border border-[#8F542E] bg-[#231F20] px-3 py-1.5 text-[12px] font-semibold tracking-[0.12em] text-orange-400">
+                World&apos;s #1 SMM PANEL
               </span>
 
               <h1
