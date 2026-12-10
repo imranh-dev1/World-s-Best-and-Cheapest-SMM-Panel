@@ -24,21 +24,19 @@ export default function Home() {
           <div className="grid w-full items-center gap-12 lg:grid-cols-2 lg:gap-8">
             {/* Left content */}
             <div className="max-w-2xl text-white">
-              <span className="inline-block rounded-md border border-orange-500/40 bg-orange-500/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-orange-400">
+              <span className="inline-block rounded-md border border-[#8F542E] bg-[#231F20] px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-orange-400">
                 World&apos;s #1 SMM Panel
               </span>
 
               <h1
-                className={`${heading.className} mt-6 text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-[44px]`}
+                className={`${heading.className} mt-2 text-4xl font-bold leading-[1.15] tracking-tight font-heading sm:text-5xl lg:text-[44px]`}
               >
                 World&apos;s Best and
-                <span className="block text-orange-400">
-                  Cheapest SMM Panel
-                </span>
+                <span className="block text-primary">Cheapest SMM Panel</span>
                 Services Provider
               </h1>
 
-              <p className="mt-6 max-w-md text-sm leading-6 text-white/85">
+              <p className="mt-4 max-w-lg text-sm leading-6 text-white/85">
                 4,562+ services across 12 platforms. 2.4M+ orders delivered.
                 Starting at $0.01/1K. Orders begin in 1 minute.
               </p>
@@ -46,17 +44,19 @@ export default function Home() {
                 Special Offer: Deposit $100 and get a 5% Bonus instantly.
               </p>
 
-              <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+              <div className="mt-12 flex flex-col gap-4 sm:flex-row">
                 <Button
                   size="lg"
-                  className="h-11 min-w-36 rounded-lg border border-orange-300/40 bg-gradient-to-b from-orange-400 to-orange-600 px-6 text-sm font-medium text-white shadow-[0_0_30px_rgba(249,115,22,0.55)] hover:from-orange-300 hover:to-orange-500"
+                  className="h-14 w-full min-w-[206px] gap-2 rounded-xl border border-[#FE6511]/50 bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-6 text-sm font-semibold text-white shadow-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto"
                 >
-                  <Lock className="size-3.5" /> Sign In
+                  <Lock className="size-4" />
+                  Sign In
                 </Button>
+
                 <Button
                   size="lg"
-                  variant="outline"
-                  className="h-11 rounded-lg border-orange-900/70 bg-black/40 px-6 text-sm font-medium text-white hover:border-orange-500/60 hover:bg-black/60 hover:text-white"
+                  variant="secondary"
+                  className="h-14 w-full min-w-[206px] gap-2 rounded-xl px-6 text-sm font-semibold text-white active:scale-[0.98] sm:w-auto"
                 >
                   Create An Account
                 </Button>
