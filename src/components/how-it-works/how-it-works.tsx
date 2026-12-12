@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { Button } from "../ui/button";
 
 type Step = {
@@ -64,12 +64,8 @@ function Sparkle({ className = "" }: { className?: string }) {
 
 export default function HowItWorks() {
   return (
-    <section className="relative isolate overflow-hidden bg-black px-4 py-20 font-geist text-white sm:px-6">
+    <section className=" bg-black px-4 py-20 font-geist text-white sm:px-6 lg:px-0">
       {/* Background world map (put your image at public/images/world-map.png) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[url('/images/world-map.png')] bg-contain bg-center bg-no-repeat opacity-30"
-      />
 
       {/* Heading */}
 
@@ -94,11 +90,15 @@ export default function HowItWorks() {
       </div>
 
       {/* Steps */}
-      <ol className="mx-auto mt-14 grid max-w-7xl gap-x-10 gap-y-8 pl-3 md:grid-cols-2">
+      <ol className="relative isolate overflow-hidden mx-auto mt-14 grid max-w-[1408px] gap-x-16 gap-y-16 pl-3 md:grid-cols-2 ">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0  bg-[url('/images/world-map.png')] bg-no-repeat"
+        />
         {steps.map((step) => (
           <li
             key={step.numeral}
-            className="relative flex min-h-[160px] flex-col items-start justify-center rounded-2xl border border-[#FE6511]/40 bg-[#1b1918]/90 p-6 pl-7 shadow-[0_4px_30px_rgba(254,101,17,0.08)] md:odd:last:col-start-1"
+            className="relative flex  flex-col items-start justify-center rounded-2xl border border-transparent p-6 pl-7 shadow-[0_4px_30px_rgba(254,101,17,0.08)] md:odd:last:col-start-1 [background:linear-gradient(#1b1918,#1b1918)_padding-box,linear-gradient(152.14deg,rgba(253,245,166,0.7)_9.96%,rgba(255,138,61,0.7)_100%)_border-box]"
           >
             {/* Pattern layer (clipped to the card; the badge below is not) */}
             <div
@@ -115,19 +115,18 @@ export default function HowItWorks() {
             </span>
 
             <h3 className="relative text-lg font-medium">{step.title}</h3>
-            <p className="relative mt-2 max-w-[22rem] text-[11px] leading-relaxed text-white/80">
+            <p className="relative mt-2 max-w-[22rem] text-[11px] leading-relaxed text-white/80 pb-6">
               {step.text}
             </p>
 
             <Button
-              size="lg"
               type="button"
               aria-pressed={step.primary}
               variant={step.primary ? "default" : "secondary"}
-              className="h-14 w-full mt-6 min-w-[206px] gap-2 rounded-xl border border-[#FE6511]/50 bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-6  font-semibold text-white shadow-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto"
+              className="h-14 w-full gap-2 rounded-xl px-6 text-md font-semibold text-white active:scale-[0.98] sm:w-auto"
             >
+              {step.primary ? <Lock className="size-4" /> : ""}
               {step.cta}
-              <ArrowUpRight className="size-4" />
             </Button>
           </li>
         ))}
