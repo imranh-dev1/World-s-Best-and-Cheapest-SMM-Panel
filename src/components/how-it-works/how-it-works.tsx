@@ -90,7 +90,7 @@ export default function HowItWorks() {
       </div>
 
       {/* Steps */}
-      <ol className="relative isolate overflow-hidden mx-auto mt-14 grid max-w-[1408px] gap-x-16 gap-y-16 pl-3 md:grid-cols-2 ">
+      <ol className="relative isolate overflow-hidden mx-auto mt-14 grid max-w-[1408px] gap-x-16 gap-y-16 pl-5 md:grid-cols-2 ">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0  bg-[url('/images/world-map.png')] bg-no-repeat"
@@ -98,24 +98,26 @@ export default function HowItWorks() {
         {steps.map((step) => (
           <li
             key={step.numeral}
-            className="relative flex  flex-col items-start justify-center rounded-2xl border border-transparent p-6 pl-7 shadow-[0_4px_30px_rgba(254,101,17,0.08)] md:odd:last:col-start-1 [background:linear-gradient(#1b1918,#1b1918)_padding-box,linear-gradient(152.14deg,rgba(253,245,166,0.7)_9.96%,rgba(255,138,61,0.7)_100%)_border-box]"
+            className="relative flex  flex-col items-start justify-center rounded-2xl border border-transparent p-8 shadow-[0_4px_30px_rgba(254,101,17,0.08)] md:odd:last:col-start-1 [background:linear-gradient(#1b1918,#1b1918)_padding-box,linear-gradient(152.14deg,rgba(253,245,166,0.7)_9.96%,rgba(255,138,61,0.7)_100%)_border-box]"
           >
             {/* Pattern layer (clipped to the card; the badge below is not) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-2xl bg-[url('/images/star-pattern.svg')]"
+              className="pointer-events-none absolute inset-0 rounded-2xl bg-[url('/images/star-pattern.svg')] "
             />
 
             {/* Numeral badge overlapping the left edge */}
             <span
               aria-hidden="true"
-              className="absolute -left-3 top-5 flex h-6 min-w-6 items-center justify-center rounded-[3px] bg-gradient-to-b from-[#FF8A3D] to-[#C9480A] px-1.5 font-serif text-[11px] font-semibold text-[#FFE9D6] shadow-[0_0_10px_rgba(254,101,17,0.45)]"
+              className="absolute -left-4.5 top-7.5 flex h-9 min-w-9 items-center justify-center rounded-[3px] bg-primary px-1.5 font-serif text-md font-semibold tracking-wide text-white shadow-[0_0_10px_rgba(254,101,17,0.45)]"
             >
               {step.numeral}
             </span>
 
-            <h3 className="relative text-lg font-medium">{step.title}</h3>
-            <p className="relative mt-2 max-w-[22rem] text-[11px] leading-relaxed text-white/80 pb-6">
+            <h3 className="relative font-medium font-geist text-2xl">
+              {step.title}
+            </h3>
+            <p className="relative mt-2 text-sm max-w-3/4 leading-relaxed text-white/80 pb-6">
               {step.text}
             </p>
 
