@@ -1,5 +1,6 @@
 import { ArrowUpRight, Lock } from "lucide-react";
 import { Button } from "../ui/button";
+import PaymentMethods from "../payment-methods/payment-methods";
 
 type Step = {
   numeral: string;
@@ -170,8 +171,16 @@ export default function HowItWorks() {
             Dmoney, MCash, DBL Nexus, and MeghnaPlay — all accepted. Every
             transaction is verified through Pay Station and EPS gateways.
           </p>
+          <Button
+            size="lg"
+            className="h-14 w-full mt-6 min-w-[206px] gap-2 rounded-xl border border-[#FE6511]/50 bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-6  font-semibold text-white shadow-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto"
+          >
+            Create An Account
+            <ArrowUpRight className="size-4" />
+          </Button>
         </div>
       </div>
+      <PaymentMethods />
     </section>
   );
 }
