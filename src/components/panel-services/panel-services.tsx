@@ -94,17 +94,18 @@ export default function SmmServicesSection() {
       />
       {/* Top & bottom orange hairlines */}
       <div
-  aria-hidden="true"
-  className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-px max-w-[1400px] bg-gradient-to-r from-transparent via-[#FE6511]/60 to-transparent shadow-[0px_4px_16px_0px_#C8A15D]"
-/>
-      
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 mx-auto h-px max-w-[1408px] bg-gradient-to-r from-transparent via-[#FE6511]/60 to-transparent shadow-[0px_4px_16px_0px_#C8A15D]"
+      />
 
       <div className="mx-auto max-w-[1408px] px-6 xl:px-0">
         {/* Heading */}
         <div className="flex flex-col items-center text-center">
           <div className="flex items-center gap-1.5 text-white">
             <Sparkle className="size-2.5" />
-            <Sparkle className="size-[22px]" />
+            <Sparkle className="size-5" />
+            <Sparkle className="size-8" />
+            <Sparkle className="size-5" />
             <Sparkle className="size-2.5" />
           </div>
 
@@ -194,12 +195,9 @@ export default function SmmServicesSection() {
             View More Services &amp; Prices
             <ArrowUpRight className="size-4" />
           </Button>
-           
         </div>
 
-        <div 
-        className="mt-20 inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#FE6511]/60 to-transparent shadow-[0px_4px_16px_0px_#C8A15D]"
-      />
+        <div className="mt-20 inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#FE6511]/60 to-transparent shadow-[0px_4px_16px_0px_#C8A15D]" />
       </div>
     </section>
   );
