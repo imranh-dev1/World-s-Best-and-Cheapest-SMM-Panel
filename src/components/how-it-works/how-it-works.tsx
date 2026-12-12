@@ -89,60 +89,84 @@ export default function HowItWorks() {
         </h2>
       </div>
 
-      {/* Steps */}
-      <ol className="relative isolate overflow-hidden mx-auto mt-14 grid max-w-[1408px] gap-x-16 gap-y-16 pl-5 md:grid-cols-2 ">
+      <div className="relative isolate overflow-hidden">
+
         <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0  bg-[url('/images/world-map.png')] bg-no-repeat"
-        />
-        {steps.map((step) => (
-          <li
-            key={step.numeral}
-            className="relative flex  flex-col items-start justify-center rounded-2xl border border-transparent p-8 shadow-[0_4px_30px_rgba(254,101,17,0.08)] md:odd:last:col-start-1 [background:linear-gradient(#1b1918,#1b1918)_padding-box,linear-gradient(152.14deg,rgba(253,245,166,0.7)_9.96%,rgba(255,138,61,0.7)_100%)_border-box]"
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-center bg-[url('/images/world-map.png')] bg-no-repeat"
+          />
+        {/* Steps */}
+        <ol className=" mx-auto mt-14 grid max-w-[1408px] gap-x-16 gap-y-16 pl-5 md:grid-cols-2 ">
+          
+          {steps.map((step) => (
+            <li
+              key={step.numeral}
+              className="relative flex  flex-col items-start justify-center rounded-2xl border border-transparent p-8 shadow-[0_4px_30px_rgba(254,101,17,0.08)] md:odd:last:col-start-1 [background:linear-gradient(#1b1918,#1b1918)_padding-box,linear-gradient(152.14deg,rgba(253,245,166,0.7)_9.96%,rgba(255,138,61,0.7)_100%)_border-box]"
+            >
+              {/* Pattern layer (clipped to the card; the badge below is not) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-2xl bg-[url('/images/star-pattern.svg')] "
+              />
+
+              {/* Numeral badge overlapping the left edge */}
+              <span
+                aria-hidden="true"
+                className="absolute -left-4.5 top-7.5 flex h-9 min-w-9 items-center justify-center rounded-[3px] bg-primary px-1.5 font-serif text-md font-semibold tracking-wide text-white shadow-[0_0_10px_rgba(254,101,17,0.45)]"
+              >
+                {step.numeral}
+              </span>
+
+              <h3 className="relative font-medium font-geist text-2xl">
+                {step.title}
+              </h3>
+              <p className="relative mt-2 text-sm max-w-3/4 leading-relaxed text-white/80 pb-6">
+                {step.text}
+              </p>
+
+              <Button
+                type="button"
+                aria-pressed={step.primary}
+                variant={step.primary ? "default" : "secondary"}
+                className="h-14 w-full gap-2 rounded-xl px-6 text-md font-semibold text-white active:scale-[0.98] sm:w-auto"
+              >
+                {step.primary ? <Lock className="size-4" /> : ""}
+                {step.cta}
+              </Button>
+            </li>
+          ))}
+        </ol>
+
+        {/* Bottom CTA */}
+        <div className="mt-14 flex justify-center">
+          <Button
+            size="lg"
+            className="h-14 w-full mt-6 min-w-[206px] gap-2 rounded-xl border border-[#FE6511]/50 bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-6  font-semibold text-white shadow-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto"
           >
-            {/* Pattern layer (clipped to the card; the badge below is not) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-2xl bg-[url('/images/star-pattern.svg')] "
-            />
+            Get Started
+            <ArrowUpRight className="size-4" />
+          </Button>
+        </div>
 
-            {/* Numeral badge overlapping the left edge */}
-            <span
-              aria-hidden="true"
-              className="absolute -left-4.5 top-7.5 flex h-9 min-w-9 items-center justify-center rounded-[3px] bg-primary px-1.5 font-serif text-md font-semibold tracking-wide text-white shadow-[0_0_10px_rgba(254,101,17,0.45)]"
-            >
-              {step.numeral}
-            </span>
+        <div className="flex flex-col items-center text-center py-20">
+          <div className="flex items-center gap-1.5 text-white">
+            <Sparkle className="size-2.5" />
+            <Sparkle className="size-5" />
+            <Sparkle className="size-8" />
+            <Sparkle className="size-5" />
+            <Sparkle className="size-2.5" />
+          </div>
 
-            <h3 className="relative font-medium font-geist text-2xl">
-              {step.title}
-            </h3>
-            <p className="relative mt-2 text-sm max-w-3/4 leading-relaxed text-white/80 pb-6">
-              {step.text}
-            </p>
+          <span className="mt-3 rounded-lg border border-[#FE6511]/40 bg-[#FE6511]/10 px-4 py-1.5 font-mono text-xs text-primary">
+            How does SMM Panel Work?
+          </span>
 
-            <Button
-              type="button"
-              aria-pressed={step.primary}
-              variant={step.primary ? "default" : "secondary"}
-              className="h-14 w-full gap-2 rounded-xl px-6 text-md font-semibold text-white active:scale-[0.98] sm:w-auto"
-            >
-              {step.primary ? <Lock className="size-4" /> : ""}
-              {step.cta}
-            </Button>
-          </li>
-        ))}
-      </ol>
-
-      {/* Bottom CTA */}
-      <div className="mt-14 flex justify-center">
-        <Button
-          size="lg"
-          className="h-14 w-full mt-6 min-w-[206px] gap-2 rounded-xl border border-[#FE6511]/50 bg-gradient-to-b from-[#FF8A3D] to-[#FE6511] px-6  font-semibold text-white shadow-[0px_4px_4px_#FF8A3D29,0px_24.72px_32.26px_#FF8A3D33,inset_0px_1px_4px_2px_#FFEDDB,inset_0px_1px_16px_2px_#FFEDDB] transition-all hover:brightness-110 active:scale-[0.98] sm:w-auto"
-        >
-          Get Started
-          <ArrowUpRight className="size-4" />
-        </Button>
+          <h2 className="mt-5 font-mono text-2xl font-medium leading-tight text-white md:text-[32px]">
+            Want To Start Placing Orders On Our Panel?
+            <br />
+            <span className="text-primary">Follow These Easy Steps.</span>
+          </h2>
+        </div>
       </div>
     </section>
   );
