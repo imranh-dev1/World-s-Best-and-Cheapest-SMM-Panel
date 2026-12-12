@@ -90,14 +90,12 @@ export default function HowItWorks() {
       </div>
 
       <div className="relative isolate overflow-hidden">
-
         <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-center bg-[url('/images/world-map.png')] bg-no-repeat"
-          />
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-center bg-[url('/images/world-map.png')] bg-no-repeat"
+        />
         {/* Steps */}
         <ol className=" mx-auto mt-14 grid max-w-[1408px] gap-x-16 gap-y-16 pl-5 md:grid-cols-2 ">
-          
           {steps.map((step) => (
             <li
               key={step.numeral}
@@ -148,7 +146,7 @@ export default function HowItWorks() {
           </Button>
         </div>
 
-        <div className="flex flex-col items-center text-center py-20">
+        <div className="flex flex-col items-center text-center pt-20">
           <div className="flex items-center gap-1.5 text-white">
             <Sparkle className="size-2.5" />
             <Sparkle className="size-5" />
@@ -158,14 +156,20 @@ export default function HowItWorks() {
           </div>
 
           <span className="mt-3 rounded-lg border border-[#FE6511]/40 bg-[#FE6511]/10 px-4 py-1.5 font-mono text-xs text-primary">
-            How does SMM Panel Work?
+            Payment Methods
           </span>
 
           <h2 className="mt-5 font-mono text-2xl font-medium leading-tight text-white md:text-[32px]">
-            Want To Start Placing Orders On Our Panel?
+            <span className="text-primary">10+ Payment Methods Available</span>
             <br />
-            <span className="text-primary">Follow These Easy Steps.</span>
+            For International User and Local Users
           </h2>
+          <p className="mt-5 max-w-3xl font-geist text-base leading-6 text-white/80">
+            Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket,
+            Upay, OK Wallet, Tap, Islamic Wallet, CellFin, MTB, CityTouch,
+            Dmoney, MCash, DBL Nexus, and MeghnaPlay — all accepted. Every
+            transaction is verified through Pay Station and EPS gateways.
+          </p>
         </div>
       </div>
     </section>
