@@ -1,8 +1,19 @@
 "use client";
 
-import { useRef } from "react";
+import * as React from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@/components/ui/carousel";
+import { cn } from "@/lib/utils";
 
 type Feature = {
   title: string;
@@ -37,13 +48,24 @@ function Sparkle({ className = "" }: { className?: string }) {
 }
 
 export default function KeyFeatures() {
-  const trackRef = useRef<HTMLUListElement>(null);
+  const [api, setApi] = React.useState<CarouselApi>();
+  const [selected, setSelected] = React.useState(0);
+  const [snaps, setSnaps] = React.useState<number[]>([]);
 
-  const scrollByPage = (dir: 1 | -1) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth, behavior: "smooth" });
-  };
+  React.useEffect(() => {
+    if (!api) return;
+    const update = () => {
+      setSnaps(api.scrollSnapList());
+      setSelected(api.selectedScrollSnap());
+    };
+    update();
+    api.on("select", update);
+    api.on("reInit", update);
+    return () => {
+      api.off("select", update);
+      api.off("reInit", update);
+    };
+  }, [api]);
 
   return (
     <section className="relative isolate overflow-hidden bg-black px-4 py-20 font-geist text-white sm:px-6">
@@ -61,9 +83,12 @@ export default function KeyFeatures() {
           <Sparkle className="h-2 w-2" />
         </div>
 
-        <span className="rounded-md border border-[#FE6511]/40 bg-[#1a1512] px-3 py-1 text-[10px] text-[#FF8A3D]">
+        <Badge
+          variant="outline"
+          className="rounded-md border-[#FE6511]/40 bg-[#1a1512] px-3 py-1 text-[10px] font-normal text-[#FF8A3D]"
+        >
           Key Features
-        </span>
+        </Badge>
 
         <h2 className="mt-4 font-mono text-xl tracking-wide sm:text-2xl">
           Key Features of <span className="text-[#FF8A3D]">Our SMM Panel</span>
@@ -75,53 +100,76 @@ export default function KeyFeatures() {
         </p>
       </div>
 
-      {/* Cards */}
-      <ul
-        ref={trackRef}
-        className="mx-auto mt-12 flex max-w-5xl snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-1 py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      {/* Carousel */}
+      <Carousel
+        setApi={setApi}
+        opts={{ align: "start", slidesToScroll: "auto" }}
+        className="mx-auto mt-12 max-w-5xl"
       >
-        {features.map((f) => (
-          <li
-            key={f.title}
-            className="min-w-full snap-start rounded-2xl border-2 border-[#8A5A36] bg-[#201e1d] p-5 md:min-w-[calc((100%-3rem)/3)] md:flex-1"
-          >
-            <div className="flex size-[52px] items-center justify-center rounded-xl border-2 border-[#8A5A36] bg-[#2a2625]">
-              <Image
-                src={f.icon}
-                alt=""
-                width={36}
-                height={36}
-                className="size-9 object-contain"
-              />
-            </div>
+        <CarouselContent className="-ml-6 py-1">
+          {features.map((f) => (
+            <CarouselItem key={f.title} className="pl-6 md:basis-1/3">
+              <Card className="h-full gap-0 rounded-2xl border-2 border-[#8A5A36] bg-[#201e1d] py-5 text-white ring-0">
+                <CardHeader className="px-5">
+                  <div className="flex size-[52px] items-center justify-center rounded-xl border-2 border-[#8A5A36] bg-[#2a2625]">
+                    <Image
+                      src={f.icon}
+                      alt=""
+                      width={36}
+                      height={36}
+                      className="size-9 object-contain"
+                    />
+                  </div>
+                  <CardTitle className="mt-8 text-sm font-semibold text-[#FF8A3D]">
+                    {f.title}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="px-5">
+                  <p className="mt-2 text-[11px] leading-[1.55] text-white/85">{f.text}</p>
+                </CardContent>
+              </Card>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </Carousel>
 
-            <h3 className="mt-8 text-sm font-semibold text-[#FF8A3D]">{f.title}</h3>
-            <p className="mt-2 text-[11px] leading-[1.55] text-white/85">{f.text}</p>
-          </li>
-        ))}
-      </ul>
-
-      {/* Pager */}
+      {/* Pager (custom, driven by the carousel api) */}
       <div className="mt-10 flex items-center justify-center gap-4">
-        <button
+        <Button
           type="button"
-          onClick={() => scrollByPage(-1)}
+          variant="ghost"
+          size="icon-xs"
           aria-label="Previous features"
-          className="rounded p-1 text-white transition hover:text-[#FF8A3D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8A3D]"
+          disabled={!api?.canScrollPrev()}
+          onClick={() => api?.scrollPrev()}
+          className="text-white hover:bg-transparent hover:text-[#FF8A3D]"
         >
-          <ChevronLeft className="size-3.5" aria-hidden="true" />
-        </button>
+          <ChevronLeft aria-hidden="true" />
+        </Button>
 
-        <span aria-hidden="true" className="h-[3px] w-5 rounded-full bg-[#FF8A3D]" />
+        <div className="flex items-center gap-1.5" aria-hidden="true">
+          {snaps.map((_, i) => (
+            <span
+              key={i}
+              className={cn(
+                "h-[3px] w-5 rounded-full bg-[#FF8A3D] transition-opacity",
+                i === selected ? "opacity-100" : "opacity-30"
+              )}
+            />
+          ))}
+        </div>
 
-        <button
+        <Button
           type="button"
-          onClick={() => scrollByPage(1)}
+          variant="ghost"
+          size="icon-xs"
           aria-label="Next features"
-          className="rounded p-1 text-[#FF8A3D] transition hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FF8A3D]"
+          disabled={!api?.canScrollNext()}
+          onClick={() => api?.scrollNext()}
+          className="text-[#FF8A3D] hover:bg-transparent hover:brightness-125"
         >
-          <ChevronRight className="size-3.5" aria-hidden="true" />
-        </button>
+          <ChevronRight aria-hidden="true" />
+        </Button>
       </div>
     </section>
   );
